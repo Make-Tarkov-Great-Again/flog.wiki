@@ -55,13 +55,19 @@ Default colors:
 
 Custom colors can be set via:
 ```go
+type Color string
+
 type Colors struct {
-    LogError   string
-    LogWarn    string
-    LogInfo    string
-    LogSuccess string
-    LogDebug   string
+    LogError   Color
+    LogWarn    Color
+    LogInfo    Color
+    LogSuccess Color
+    LogDebug   Color
 }
+
+//...
+	config.Colors.LogError.Set(flog.AnsiRGB(flog.RGB{R: 255, G: 0, B: 0,}))
+
 ```
 
 ## Logging Functions
